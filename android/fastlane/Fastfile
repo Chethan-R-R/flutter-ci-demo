@@ -9,7 +9,6 @@ platform :android do
       android_artifact_path: options[:apk_path],
       groups: options[:group],
       release_notes: options[:notes] || "Automated build from CI",
-      service_credentials_file: "firebase-key.json"
-    )
+      service_credentials_file: File.expand_path("firebase-key.json", __dir__)    )
   end
 end
