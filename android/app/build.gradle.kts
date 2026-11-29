@@ -48,6 +48,20 @@ android {
         }
     }
 
+    flavorDimensions += "env"
+    productFlavors {
+        create("uat") {
+            dimension = "env"
+            applicationIdSuffix = ".uat"
+            versionNameSuffix = "-uat"
+            resValue("string", "app_name", "Counter UAT")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "Counter")
+        }
+    }
+
     buildTypes {
         release {
             signingConfig = if (keystorePropertiesFile.exists())
