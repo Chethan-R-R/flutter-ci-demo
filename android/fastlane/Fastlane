@@ -1,0 +1,15 @@
+default_platform(:android)
+
+platform :android do
+  desc "Upload APK to Firebase App Distribution"
+  lane :distribute do |options|
+    firebase_app_distribution(
+      app: options[:app_id],
+      android_artifact_type: "APK",
+      android_artifact_path: options[:apk_path],
+      groups: options[:group],
+      release_notes: options[:notes] || "Automated build from CI",
+      service_credentials_file: "firebase-key.json"
+    )
+  end
+end

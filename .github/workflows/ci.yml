@@ -28,6 +28,12 @@ jobs:
           channel: stable
           flutter-version-file: .fvmrc
           cache: true
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: android
 
       - name: Install dependencies
         run: flutter pub get
@@ -51,3 +57,17 @@ jobs:
 
       - name: Build release APK (${{ matrix.flavor }})
         run: flutter build apk --release --flavor ${{ matrix.flavor }}
+
+      - name: Upload to Firebase App Distribution
+        if: github.event_name == 'push'
+        working-directory: android
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          APP_ID: ${{ matrix.flavor == 'uat' && secrets.FIREBASE_APP_ID_UAT || secrets.FIREBASE_APP_ID_PROD }}
+        run: |
+          echo "$FIREBASE_SA" > fastlane/firebase-key.json
+          bundle exec fastlane distribute \
+            app_id:"$APP_ID" \
+            apk_path:"../build/app/outputs/flutter-apk/app-${{ matrix.flavor }}-release.apk" \
+            group:"${{ matrix.flavor }}-testers"
+          rm fastlane/firebase-key.json
