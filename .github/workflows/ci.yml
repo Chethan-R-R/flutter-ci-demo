@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        flavor: [ uat, prod ]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -43,8 +46,8 @@ jobs:
           echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties
           echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Build debug APK (${{ matrix.flavor }})
+        run: flutter build apk --debug --flavor ${{ matrix.flavor }}
 
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build release APK (${{ matrix.flavor }})
+        run: flutter build apk --release --flavor ${{ matrix.flavor }}
