@@ -53,10 +53,10 @@ jobs:
           echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
 
       - name: Build debug APK (${{ matrix.flavor }})
-        run: flutter build apk --debug --flavor ${{ matrix.flavor }}
+        run: flutter build apk --debug --flavor ${{ matrix.flavor }} --build-number ${{ github.run_number }}
 
       - name: Build release APK (${{ matrix.flavor }})
-        run: flutter build apk --release --flavor ${{ matrix.flavor }}
+        run: flutter build apk --release --flavor ${{ matrix.flavor }} --build-number ${{ github.run_number }}
 
       - name: Upload to Firebase App Distribution
         if: github.event_name == 'push'
