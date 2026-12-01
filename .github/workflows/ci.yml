@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
 
@@ -59,7 +60,7 @@ jobs:
         run: flutter build apk --release --flavor ${{ matrix.flavor }} --build-number ${{ github.run_number }}
 
       - name: Upload to Firebase App Distribution
-        if: github.event_name == 'push'
+        if: startsWith(github.ref, 'refs/tags/v')
         working-directory: android
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
