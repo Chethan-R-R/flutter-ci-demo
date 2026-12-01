@@ -106,7 +106,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: .center,
           children: [
-            Text('Server: ${Config.baseUrl}',style: TextStyle(fontSize: 18),),
+            Text('Server: ${Config.baseUrl}',style: TextStyle(fontSize: 22),),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
